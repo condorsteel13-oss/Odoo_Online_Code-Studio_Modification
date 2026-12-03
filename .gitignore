@@ -1,0 +1,10 @@
+# local config and secrets
+odoo_vc.toml
+.env
+*.key
+# python
+__pycache__/
+*.pyc
+.venv/
+# OS
+.DS_Store

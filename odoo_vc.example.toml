@@ -1,0 +1,37 @@
+# Copy to odoo_vc.toml (git-ignored) and edit.
+# API keys are NEVER stored here. Per database, odoo-vc reads them from:
+#   1. the env var named by api_key_env (default ODOO_KEY_<NAME>, e.g. ODOO_KEY_PROD)
+#   2. macOS Keychain:  security add-generic-password -s odoo-vc -a <db> -w
+# The API user must have Settings / Administration rights, otherwise server
+# action code history (ir.actions.server.history) is not readable.
+
+[defaults]
+# ir.model.data modules that mark a record as yours (no xmlid = also yours)
+custom_modules = ["studio_customization", "__export__", "__custom__"]
+# also export standard records you edited (views with arch_updated, server
+# actions whose code history has a non-system author)
+include_modified_standard = true
+# mask API keys / passwords / bearer tokens before anything is committed
+redact = true
+# git author email: "noreply" (uid<N>@<db>.odoo.invalid) or "login"
+author_email = "noreply"
+# types = ["views", "templates", "server_actions", "automations", "crons",
+#          "fields", "reports", "mail_templates", "window_actions", "menus",
+#          "record_rules"]
+
+[[databases]]
+name = "prod"                         # folder: databases/prod/
+label = "Production"
+url = "https://YOUR-DB.odoo.com"
+db = "YOUR-DB"                        # equals the subdomain on Odoo Online
+login = "admin@example.com"
+api_key_env = "ODOO_KEY_PROD"
+
+[[databases]]
+name = "test"
+label = "Test / staging"
+url = "https://YOUR-DB-test.odoo.com"
+db = "YOUR-DB-test"
+login = "admin@example.com"
+api_key_env = "ODOO_KEY_TEST"
+enabled = true                        # false = skip without deleting the entry

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS launchd job: sync every hour, push afterwards.
+     1. Replace /PATH/TO/REPO (two places) and the label if you like.
+     2. Store keys in the login Keychain (see odoo_vc.example.toml).
+     3. cp scripts/com.example.odoo-vc.plist ~/Library/LaunchAgents/
+        launchctl load ~/Library/LaunchAgents/com.example.odoo-vc.plist
+     Logs: /tmp/odoo-vc.log -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.odoo-vc</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/PATH/TO/REPO/odoo-vc</string>
+    <string>sync</string>
+    <string>--push</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>WorkingDirectory</key><string>/PATH/TO/REPO</string>
+  <key>StartInterval</key><integer>3600</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>/tmp/odoo-vc.log</string>
+  <key>StandardErrorPath</key><string>/tmp/odoo-vc.log</string>
+</dict>
+</plist>
