@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# Wrapper: run odoo-vc from anywhere. Needs Python 3.11+ (stdlib only).
+# macOS ships python3 3.9 in /usr/bin: install a newer one (brew install python)
+# or point ODOO_VC_PYTHON at it.
+ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 1
+PY="${ODOO_VC_PYTHON:-python3}"
+"$PY" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null || {
+  echo "odoo-vc needs Python 3.11+ ($PY is older). Set ODOO_VC_PYTHON=/opt/homebrew/bin/python3" >&2
+  exit 2
+}
+cd "$ROOT" && PYTHONPATH="$ROOT/tools${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m odoo_vc "$@"
